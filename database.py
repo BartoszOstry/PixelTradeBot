@@ -51,7 +51,7 @@ class DatabaseManager:
             
             conn.commit()
     
-    def insert_ohlcv_data(self, symbol: str, timeframe: str, data: List[List]):
+    def insert_ohlcv_data(self, symbol: str, timeframe: str, data: List[List]) -> int:
         """
         Wstawia dane OHLCV do bazy danych.
         
@@ -59,6 +59,9 @@ class DatabaseManager:
             symbol: Symbol waluty (np. BTCUSDT)
             timeframe: Timeframe (15m, 60m, 4h)
             data: Lista z danymi [timestamp, open, high, low, close, volume]
+            
+        Returns:
+            Liczba faktycznie wstawionych nowych rekordów
         """
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -78,14 +81,29 @@ class DatabaseManager:
                     ))
             
             if processed_data:
+                # Sprawdź liczbę rekordów przed wstawieniem
+                cursor.execute("""
+                    SELECT COUNT(*) FROM ohlcv_data 
+                    WHERE symbol = ? AND timeframe = ?
+                """, (symbol, timeframe))
+                count_before = cursor.fetchone()[0]
+                
+                # Wstaw dane
                 cursor.executemany("""
                     INSERT OR IGNORE INTO ohlcv_data 
                     (symbol, timeframe, timestamp, open, high, low, close, volume)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """, processed_data)
                 
+                # Sprawdź liczbę rekordów po wstawieniu
+                cursor.execute("""
+                    SELECT COUNT(*) FROM ohlcv_data 
+                    WHERE symbol = ? AND timeframe = ?
+                """, (symbol, timeframe))
+                count_after = cursor.fetchone()[0]
+                
                 conn.commit()
-                return cursor.rowcount
+                return count_after - count_before
         
         return 0
     
