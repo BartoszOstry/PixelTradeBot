@@ -1,0 +1,28 @@
+Potrzebuję program który będzie pełnił funkcję tradera o nazwie Pixel. Chodzi o giełdę mexc i na początek symbole takie jak BTCUSDT, ETH, SOL, SUI, XRP, timeframe tylko 15m, 60m i 4h. Na początek potrzebuje proste GUI w której będzie data rozpoczęcia poprzez kalendarz lub listę wyboru roku, miesiąca i dnia będzie lista wyboru timeframe (15m 60m i 4h) będzie lista wyboru monety i przycisk ściągnij dane. Dane beda sie sciagac od ustawionej daty do dzisiaj. Będę też potrzebował czegoś co pozwoli mi sprawdzić jakie dane już zostały ściągnięte i w jakich okresach. I na koniec będę tezbpotrzebowal przycisku aktualizuj dane. Jeżeli dane już będą ściągnięte (nie dziala dla danych nie ściągniętych) to aktualizacja pozwoli updejtowac aktualne dane, te których brakuje z powodu upływu czasu, ale nie kasuje starych tylko dokłada nowe. CCXT, tinker i baza danych SQL
+
+20 minutes ago
+
+1 message & 1 action
+I understand you need a cryptocurrency trading data application called "Pixel" that will download and manage trading data from the MEXC exchange. Let me create a plan for this Python application.
+Pisz do mnie tylko po polsku
+
+19 minutes ago
+Rozumiem, będę komunikować się z Tobą tylko po polsku.
+
+Stworzyłem plan dla aplikacji "Pixel" - programu do pobierania i zarządzania danymi kryptowalutowymi z giełdy MEXC. Aplikacja będzie zawierać:
+
+Główne funkcje MVP:
+
+Prosty interfejs GUI w Tkinter z wyborem daty (kalendarz/lista wyboru roku, miesiąca, dnia)
+Lista wyboru timeframe (15m, 60m, 4h) i symboli kryptowalut (BTCUSDT, ETH, SOL, SUI, XRP)
+Przycisk "Ściągnij dane" pobierający dane z MEXC od wybranej daty do dziś za pomocą CCXT
+Baza danych SQL do przechowywania historycznych danych cenowych
+Funkcja sprawdzania jakie dane zostały już ściągnięte i w jakich okresach
+Przycisk "Aktualizuj dane" dodający nowe dane bez kasowania starych (tylko dla wcześniej pobranych symboli)
+Następna faza rozwoju:
+
+Dodanie większej liczby symboli kryptowalut i timeframe'ów
+Wizualizacja danych w postaci wykresów
+Export danych do CSV/Excel
+Kontrola jakości danych i obsługa błędów
+Automatyczne aktualizacje według harmonogramu
